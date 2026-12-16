@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>Opiniones Grau</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">OG</span><span>OPINIONES<br><b>GRAU</b></span></a>
+    <div class="top-actions">
+      <select id="language" aria-label="Language"><option value="es">ES</option><option value="pt">PT</option><option value="en">EN</option></select>
+      <button id="profileBtn" class="profile-chip"><img id="navAvatar" src="assets/widget.jpg" alt=""><span id="navName">Mi perfil</span></button>
+      <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="community">COMUNIDAD INDEPENDIENTE · PROYECTO GRAU 2</p>
+        <h1>YOUR VOICE.<br>YOUR <span>GRAU.</span></h1>
+        <p class="hero-copy" data-i18n="heroCopy">Un espacio para compartir opiniones, conversar y proponer mejoras para Proyecto Grau 2.</p>
+        <a href="#opinions" class="outline-btn" data-i18n="explore">EXPLORAR OPINIONES ↗</a>
+      </div>
+      <div class="hero-index"><span>01 / 03</span><i></i><span>OPINIONES GRAU</span></div>
+    </section>
+
+    <section class="intro section-wrap">
+      <div><p class="eyebrow">01 — COMMUNITY FEEDBACK</p><h2 data-i18n="titleOpinions">La comunidad<br>tiene la palabra.</h2></div>
+      <p class="muted intro-text" data-i18n="introCopy">Publica sugerencias, reporta problemas y comparte ideas. Las publicaciones son públicas para que todos puedan leerlas.</p>
+    </section>
+
+    <section id="opinions" class="content-grid section-wrap">
+      <div class="main-column">
+        <div class="section-heading"><div><p class="eyebrow">02 — PUBLIC FEEDBACK</p><h2 data-i18n="latest">Opiniones recientes</h2></div><span id="opinionCount" class="count">0 POSTS</span></div>
+        <form id="opinionForm" class="panel composer">
+          <label for="opinionText" data-i18n="shareOpinion">Comparte tu opinión</label>
+          <textarea id="opinionText" maxlength="1200" required placeholder="¿Qué mejorarías de Proyecto Grau 2?"></textarea>
+          <div class="composer-bottom"><small><span id="charCount">0</span>/1200</small><button class="solid-btn" type="submit" data-i18n="publish">PUBLICAR ↗</button></div>
+        </form>
+        <div id="opinionsList" class="feed"><div class="empty-state">Conecta Supabase para cargar las opiniones públicas.</div></div>
+      </div>
+      <aside class="side-column">
+        <div class="panel widget-card">
+          <div class="widget-image"></div><p class="eyebrow">COMMUNITY / 001</p>
+          <h3 data-i18n="widgetTitle">Una comunidad.<br>Muchas perspectivas.</h3>
+          <p class="muted" data-i18n="widgetCopy">Tu opinión puede ayudar a dar forma a futuras actualizaciones.</p>
+          <a href="#global-chat" class="text-link" data-i18n="joinChat">ENTRAR AL CHAT GLOBAL ↗</a>
+        </div>
+        <div class="panel stats-card"><p class="eyebrow">LIVE COMMUNITY</p><div class="stat"><strong id="onlineLabel">—</strong><span data-i18n="members">MIEMBROS</span></div><div class="stat"><strong id="postStat">0</strong><span data-i18n="publicPosts">PUBLICACIONES</span></div></div>
+      </aside>
+    </section>
+
+    <section id="global-chat" class="chat-section">
+      <div class="section-wrap chat-layout">
+        <div><p class="eyebrow">03 — OPEN CONVERSATION</p><h2 data-i18n="globalChat">Chat global.</h2><p class="muted" data-i18n="chatCopy">Conversaciones públicas en tiempo real con la comunidad.</p></div>
+        <div class="panel chat-panel">
+          <div class="chat-head"><span><i class="live-dot"></i> GLOBAL ROOM</span><small id="chatStatus">Conecta tu cuenta para escribir</small></div>
+          <div id="messages" class="messages"><div class="empty-state">Los mensajes aparecerán aquí.</div></div>
+          <form id="chatForm" class="chat-compose"><input id="chatInput" maxlength="500" placeholder="Escribe un mensaje..." autocomplete="off"><button aria-label="Enviar mensaje">↗</button></form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-links"><a href="#opinions">OPINIONES</a><a href="#global-chat">CHAT GLOBAL</a><a href="#" id="aboutLink">ACERCA DE</a></div><span>© OPINIONES GRAU</span><span class="credit">Pedrii</span></footer>
+
+  <div id="authModal" class="modal"><div class="modal-card"><button class="close" data-close="authModal">×</button><p class="eyebrow">YOUR ACCOUNT</p><h2 id="authTitle">Bienvenido.</h2><p class="muted" id="authDescription">Crea una cuenta única para participar.</p>
+    <form id="authForm"><label>Nombre de usuario</label><input id="authUsername" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" required placeholder="ej. pedrii_22"><label>Contraseña</label><input id="authPassword" type="password" minlength="8" required placeholder="Mínimo 8 caracteres"><button class="solid-btn full" id="authSubmit">CREAR CUENTA</button></form>
+    <p class="switch-auth"><span id="switchText">¿Ya tienes cuenta?</span> <button id="switchAuth" type="button">Iniciar sesión</button></p><p id="authError" class="error"></p>
+  </div></div>
+
+  <div id="profileModal" class="modal"><div class="modal-card"><button class="close" data-close="profileModal">×</button><p class="eyebrow">PERSONAL SPACE</p><h2>Tu perfil.</h2><div class="profile-edit"><img id="profileAvatar" src="assets/widget.jpg" alt=""><label class="upload-btn">CAMBIAR FOTO<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"></label></div><label>Nombre de usuario</label><input id="profileUsername" maxlength="20"><div class="profile-actions"><button id="saveProfile" class="solid-btn">GUARDAR CAMBIOS</button><button id="logoutBtn" class="outline-btn">CERRAR SESIÓN</button></div><p id="profileError" class="error"></p></div></div>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="app.js"></script>
+</body></html>
